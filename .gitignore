@@ -1,0 +1,7 @@
+# dev artifacts
+screenshots/
+.thumbnail
+.image-slots.state.json
+.DS_Store
+node_modules/
+.vercel/

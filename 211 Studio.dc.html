@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#FFDAB9}
+  *{box-sizing:border-box}
+  ::selection{background:#120A8F;color:#FFDAB9}
+  @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  [data-herotrack]::-webkit-scrollbar{display:none}
+  @keyframes cardScale{from{transform:scale(1)}to{transform:scale(1.03)}}
+  [data-herocard][data-on]{animation:cardScale var(--dur-reveal) cubic-bezier(.5,0,.1,1) both}
+  [data-comp]{opacity:0}
+  [data-comp][data-on]{opacity:1}
+  [data-comp] [data-anim]{opacity:0}
+  [data-comp][data-on] [data-anim]{opacity:1;animation:compRise var(--dur-reveal) cubic-bezier(.5,0,.1,1) both}
+  [data-comp][data-on] image-slot[data-anim]{animation-name:compSlide}
+  [data-comp][data-on] [data-anim]:nth-child(1){animation-delay:.02s}
+  [data-comp][data-on] [data-anim]:nth-child(2){animation-delay:.06s}
+  [data-comp][data-on] [data-anim]:nth-child(3){animation-delay:.1s}
+  [data-comp][data-on] [data-anim]:nth-child(4){animation-delay:.14s}
+  [data-comp][data-on] [data-anim]:nth-child(5){animation-delay:.18s}
+  [data-comp][data-on] [data-anim]:nth-child(6){animation-delay:.16s}
+  [data-comp][data-on] [data-anim]:nth-child(7){animation-delay:.2s}
+  @keyframes compRise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes compSlide{from{opacity:0;transform:translateX(38px)}to{opacity:1;transform:none}}
+  [data-comp][data-on] image-slot{pointer-events:auto !important}
+  [data-panel]{opacity:0}
+  [data-panel][data-on]{opacity:1;animation:panelUnfold var(--dur-panel) cubic-bezier(.6,0,.12,1) both}
+  @keyframes panelUnfold{from{clip-path:inset(46% 0 46% 0)}to{clip-path:inset(0 0 0 0)}}
+  [data-name]{display:inline;padding-bottom:.14em;background-image:linear-gradient(var(--accent),var(--accent));background-repeat:no-repeat;background-position:0 100%;background-size:0% 3px;transition:background-size var(--dur-underline) cubic-bezier(.5,0,.1,1)}
+  [data-workrow]:hover [data-name],[data-workrow]:focus-visible [data-name]{background-size:100% 3px}
+  [data-sylphotos]{position:fixed;inset:0;z-index:5;pointer-events:none}
+  [data-sylgroup]{position:absolute;inset:0;opacity:0}
+  [data-sylgroup][data-on]{opacity:1}
+  [data-sylon] [data-herohide]{opacity:0;pointer-events:none}
+  [data-sylon] [data-hlead]{opacity:0}
+  [data-sylon] [data-syl]{opacity:.24}
+  [data-sylon] [data-syl][data-cur]{opacity:1}
+  [data-hl]{transition:background-color var(--dur-hl) ease,color var(--dur-hl) ease;background-color:rgba(18,10,143,0)}
+  [data-hl]:hover{background-color:#120A8F;color:#FFDAB9}
+  @media (max-width:640px){
+    [data-hero]{min-height:auto !important;justify-content:flex-start !important;padding-top:clamp(88px,16vh,120px) !important}
+    [data-hero] > [data-herohide]:last-child{margin-top:clamp(28px,7vh,52px) !important}
+  }
+</style>
+<script src="./image-slot.js"></script>
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+</helmet>
+<div ref="{{ setRoot }}" id="top" style="--bg:#FFDAB9;--ink:#241E19;--accent:#120A8F;--mut:color-mix(in srgb,var(--ink) 52%,var(--bg));--line:color-mix(in srgb,var(--ink) 22%,transparent);--dur-hl:.2s;--dur-underline:.38s;--dur-reveal:.46s;--dur-panel:.5s;--dur-syl:.36s;background:var(--bg);color:var(--ink);font-family:'Golos Text',system-ui,sans-serif;min-height:100vh;overflow-x:hidden;position:relative">
+
+  <header data-herohide="" style="position:absolute;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,56px);pointer-events:none">
+    <a href="#top" style="pointer-events:auto;display:inline-flex;align-items:center" aria-label="211 Studio"><img src="uploads/pasted-1782920765019-0.png" alt="211 Studio" style="height:52px;width:auto;display:block;mix-blend-mode:multiply"></a>
+    <nav style="pointer-events:auto;display:flex;gap:clamp(14px,2vw,30px);font-family:'Space Mono',monospace;font-size:12.5px;letter-spacing:.02em">
+      <a href="#works" onClick="{{ scrollWorks }}" style="color:var(--ink);text-decoration:none">Работы</a>
+      <a href="#about" style="color:var(--ink);text-decoration:none;opacity:.55">Мы</a>
+      <a href="#services" style="color:var(--ink);text-decoration:none;opacity:.55">Услуги</a>
+      <a href="mailto:hello@211.studio" style="color:var(--ink);text-decoration:none">Контакты</a>
+    </nav>
+  </header>
+
+  <section data-hero="" style="min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(104px,15vh,168px) clamp(20px,4vw,56px) 0;position:relative">
+    <div data-sylphotos="" aria-hidden="true">
+      <div data-sylgroup="" data-i="0">
+        <image-slot shape="rect" id="hero1" src="uploads/4696942406c8bc0d80ca2221133f0b02fd052c4b.png" style="position:absolute;top:11%;left:9%;width:24%;aspect-ratio:3/4;height:auto" placeholder="Пространство"></image-slot>
+        <image-slot shape="rect" id="work1-a" src="uploads/4696942406c8bc0d80ca2221133f0b02fd052c4b.png" style="position:absolute;top:15%;right:7%;width:28%;aspect-ratio:4/3;height:auto" placeholder="Пространство"></image-slot>
+        <image-slot shape="rect" id="work1-b" src="uploads/4696942406c8bc0d80ca2221133f0b02fd052c4b.png" style="position:absolute;bottom:11%;right:23%;width:18%;aspect-ratio:3/4;height:auto" placeholder="Пространство"></image-slot>
+      </div>
+      <div data-sylgroup="" data-i="1">
+        <image-slot shape="rect" id="hero0" src="uploads/2c2e85076fd7ee58e8f04780ac7653fb14fa838e.png" style="position:absolute;top:8%;right:6%;width:26%;aspect-ratio:3/4;height:auto" placeholder="FELLA"></image-slot>
+        <image-slot shape="rect" id="work0-a" src="uploads/2c2e85076fd7ee58e8f04780ac7653fb14fa838e.png" style="position:absolute;bottom:10%;right:15%;width:20%;aspect-ratio:4/3;height:auto" placeholder="FELLA"></image-slot>
+        <image-slot shape="rect" id="work0-b" src="uploads/2c2e85076fd7ee58e8f04780ac7653fb14fa838e.png" style="position:absolute;top:23%;left:8%;width:18%;aspect-ratio:3/4;height:auto" placeholder="FELLA"></image-slot>
+      </div>
+      <div data-sylgroup="" data-i="2">
+        <image-slot shape="rect" id="hero2" src="uploads/d5effe0d66259adde59a396b55f594d1ac401fa7.png" style="position:absolute;top:10%;right:8%;width:30%;aspect-ratio:3/4;height:auto" placeholder="IRP"></image-slot>
+        <image-slot shape="rect" id="work2-a" src="uploads/d5effe0d66259adde59a396b55f594d1ac401fa7.png" style="position:absolute;bottom:14%;left:11%;width:22%;aspect-ratio:4/3;height:auto" placeholder="IRP"></image-slot>
+        <image-slot shape="rect" id="work2-b" src="uploads/d5effe0d66259adde59a396b55f594d1ac401fa7.png" style="position:absolute;top:31%;left:6%;width:16%;aspect-ratio:3/4;height:auto" placeholder="IRP"></image-slot>
+      </div>
+      <div data-sylgroup="" data-i="3" style="left: -21px; top: -9px; position: absolute">
+        <image-slot shape="rect" id="hero3" src="uploads/hydra-repair.png" style="position:absolute;top:9%;left:11%;width:22%;aspect-ratio:3/4;height:auto" placeholder="HYDRA-REPAIR"></image-slot>
+        <image-slot shape="rect" id="work3-a" src="uploads/hydra-repair.png" style="position:absolute;top:15%;right:9%;width:26%;aspect-ratio:4/3;height:auto" placeholder="HYDRA-REPAIR"></image-slot>
+        <image-slot shape="rect" id="work3-b" src="uploads/hydra-repair.png" style="position:absolute;bottom:12%;right:8%;width:20%;aspect-ratio:3/4;height:auto" placeholder="HYDRA-REPAIR"></image-slot>
+      </div>
+    </div>
+    <div>
+      <h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(34px,6.4vw,104px);line-height:1;letter-spacing:-.025em;max-width:17ch;text-wrap:balance"><span data-hlead="">Дизайн и разработка цифровых продуктов для брендов, готовых </span><span data-word="" onMouseLeave="{{ sylLeave }}" style="position:relative;z-index:8;white-space:nowrap;color:var(--accent)"><span data-syl="" data-i="0" onMouseEnter="{{ sylEnter }}" style="cursor:pointer">вы</span><span data-syl="" data-i="1" onMouseEnter="{{ sylEnter }}" style="cursor:pointer">де</span><span data-syl="" data-i="2" onMouseEnter="{{ sylEnter }}" style="cursor:pointer">лять</span><span data-syl="" data-i="3" onMouseEnter="{{ sylEnter }}" style="cursor:pointer">ся</span></span><span data-hlead="">.</span></h1>
+    </div>
+
+    <div data-herohide="" style="display: none; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; margin: clamp(28px,5vh,56px) 0 clamp(20px,4vh,40px)">
+      <p style="margin:0;max-width:44ch;font-size:clamp(15px,1.35vw,19px);line-height:1.45;color:var(--ink)">211 Studio — независимая команда: стратегия, брендинг, дизайн и веб-разработка. Делаем цифровые продукты, которые невозможно перепутать.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="#works" onClick="{{ scrollWorks }}" style="display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);padding:16px 26px;border-radius:100px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap">Смотреть работы <span style="font-size:17px">↓</span></a>
+        <a href="mailto:hello@211.studio" style="display:inline-flex;align-items:center;gap:10px;border:1.4px solid var(--ink);color:var(--ink);padding:16px 26px;border-radius:100px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap">Связаться</a>
+      </div>
+    </div>
+
+    <div data-herohide="" style="padding-top: clamp(24px,5vh,64px); overflow:hidden">
+      <div data-heromask="" onMouseEnter="{{ heroPause }}" onMouseLeave="{{ heroLeave }}" style="overflow:visible">
+      <div data-herotrack="" style="display: flex; gap: clamp(6px,0.7vw,11px); width: max-content; padding-bottom: clamp(12px,2vh,20px); will-change: transform; flex-direction: row; justify-content: flex-start; align-items: stretch; margin-top: 24px">
+        <div data-herocard="" data-i="0" onMouseEnter="{{ heroEnter }}" onClick="{{ heroClick }}" style="position:relative;flex:none;width:clamp(186px,17vw,240px);cursor:pointer">
+          <image-slot shape="rect" id="hero0" src="uploads/2c2e85076fd7ee58e8f04780ac7653fb14fa838e.png" style="width:100%;aspect-ratio:3/4;height:auto;display:block" placeholder="Обложка"></image-slot>
+          
+        </div>
+        <div data-herocard="" data-i="1" onMouseEnter="{{ heroEnter }}" onClick="{{ heroClick }}" style="position:relative;flex:none;width:clamp(186px,17vw,240px);cursor:pointer">
+          <image-slot shape="rect" id="hero1" src="uploads/4696942406c8bc0d80ca2221133f0b02fd052c4b.png" style="width:100%;aspect-ratio:3/4;height:auto;display:block" placeholder="Обложка"></image-slot>
+          
+        </div>
+        <div data-herocard="" data-i="2" onMouseEnter="{{ heroEnter }}" onClick="{{ heroClick }}" style="position:relative;flex:none;width:clamp(186px,17vw,240px);cursor:pointer">
+          <image-slot shape="rect" id="hero2" src="uploads/d5effe0d66259adde59a396b55f594d1ac401fa7.png" style="width:100%;aspect-ratio:3/4;height:auto;display:block" placeholder="Обложка"></image-slot>
+          
+        </div>
+        <div data-herocard="" data-i="3" onMouseEnter="{{ heroEnter }}" onClick="{{ heroClick }}" style="position:relative;flex:none;width:clamp(186px,17vw,240px);cursor:pointer">
+          <image-slot shape="rect" id="hero3" src="uploads/hydra-repair.png" style="width:100%;aspect-ratio:3/4;height:auto;display:block" placeholder="Обложка"></image-slot>
+          
+        </div>
+        <div data-herocard="" data-i="4" onMouseEnter="{{ heroEnter }}" onClick="{{ heroClick }}" style="position:relative;flex:none;width:clamp(186px,17vw,240px);cursor:pointer">
+          <image-slot shape="rect" id="hero4" src="uploads/106658792acec683bd43788aa3316b44dfdf75af.png" style="width:100%;aspect-ratio:3/4;height:auto;display:block" placeholder="Обложка"></image-slot>
+          
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" data-herohide="" style="padding: clamp(64px,11vh,120px) clamp(20px,4vw,56px) clamp(48px,8vh,96px); position: relative">
+    <div data-reveal="up" style="margin-bottom:clamp(24px,5vh,52px)">
+      <h2 style="margin: 0; font-family: 'Golos Text'; font-weight: 100; font-size: clamp(30px,5vw,74px); line-height: .94; letter-spacing: 0.14em; text-transform: lowercase; color: #000000; position: static">Selected Works</h2>
+    </div>
+
+    <div style="position:relative;height:clamp(560px,84vh,880px);border-bottom:1px solid var(--line)">
+
+      <div data-workindex="" onMouseLeave="{{ leaveAll }}" style="position:absolute;inset:0;display:flex;flex-direction:column;z-index:1">
+        <div data-workrow="" data-i="0" tabindex="0" role="button" aria-label="FELLA — FELLA Collection, 2024" onMouseEnter="{{ enter }}" onFocus="{{ enter }}" onClick="{{ pinClick }}" style="flex:1;display:flex;align-items:center;gap:clamp(14px,3vw,44px);border-top:1px solid var(--line);padding:0 clamp(4px,1vw,10px);cursor:pointer">
+          <span style="font-family:'Space Mono',monospace;font-size:12.5px;color:var(--mut);width:34px;flex:none">01</span>
+          <h3 data-name="" style="margin:0;font-family:'Golos Text';font-weight:700;font-size:clamp(26px,5vw,66px);line-height:.92;letter-spacing:-.025em;flex:1;min-width:0">FELLA</h3>
+          <span style="font-family:'Space Mono',monospace;font-size:12.5px;color:var(--mut);width:52px;text-align:right;flex:none">2024</span>
+        </div>
+        <div data-workrow="" data-i="1" tabindex="0" role="button" aria-label="ПРОСТРАНСТВО — Пространство, 2024" onMouseEnter="{{ enter }}" onFocus="{{ enter }}" onClick="{{ pinClick }}" style="flex:1;display:flex;align-items:center;gap:clamp(14px,3vw,44px);border-top:1px solid var(--line);padding:0 clamp(4px,1vw,10px);cursor:pointer">
+          <span style="font-family:'Space Mono',monospace;font-size:12.5px;color:var(--mut);width:34px;flex:none">02</span>
+          <h3 data-name="" style="margin:0;font-family:'Golos Text';font-weight:700;font-size:clamp(22px,4.2vw,58px);line-height:.92;letter-spacing:-.025em;flex:1;min-width:0">ПРОСТРАНСТВО</h3>
+          <span style="font-family:'Space Mono',monospace;font-size:12.5px;color:var(--mut);width:52px;text-align:right;flex:none">2024</span>
+        </div>
+        <div data-workrow="" data-i="2" tabindex="0" role="button" aria-label="IRP — IRP, 2023" onMouseEnter="{{ enter }}" onFocus="{{ enter }}" onClick="{{ pinClick }}" style="flex:1;display:flex;align-items:center;gap:clamp(14px,3vw,44px);border-top:1px solid var(--line);padding:0 clamp(4px,1vw,10px);cursor:pointer">
+          <span style="font-family:'Space Mono',monospace;font-size:12.5px;color:var(--mut);width:34px;flex:none">03</span>
+          <h3 data-name="" style="margin:0;font-family:'Golos Text';font-weight:700;font-size:clamp(26px,5vw,66px);line-height:.92;letter-spacing:-.025em;flex:1;min-width:0">IRP</h3>
+          <span style="font-family:'Space Mono',monospace;font-size:12.5px;color:var(--mut);width:52px;text-align:right;flex:none">2023</span>
+        </div>
+        <div data-workrow="" data-i="3" tabindex="0" role="button" aria-label="HYDRA-REPAIR — Grown Alchemist, 2024" onMouseEnter="{{ enter }}" onFocus="{{ enter }}" onClick="{{ pinClick }}" style="flex:1;display:flex;align-items:center;gap:clamp(14px,3vw,44px);border-top:1px solid var(--line);padding:0 clamp(4px,1vw,10px);cursor:pointer">
+          <span style="font-family:'Space Mono',monospace;font-size:12.5px;color:var(--mut);width:34px;flex:none">04</span>
+          <h3 data-name="" style="margin:0;font-family:'Golos Text';font-weight:700;font-size:clamp(24px,4.6vw,62px);line-height:.92;letter-spacing:-.025em;flex:1;min-width:0">HYDRA-REPAIR</h3>
+          <span style="font-family:'Space Mono',monospace;font-size:12.5px;color:var(--mut);width:52px;text-align:right;flex:none">2024</span>
+        </div>
+        <div data-workrow="" data-i="4" tabindex="0" role="button" aria-label="atmo — atmo, 2023" onMouseEnter="{{ enter }}" onFocus="{{ enter }}" onClick="{{ pinClick }}" style="flex:1;display:flex;align-items:center;gap:clamp(14px,3vw,44px);border-top:1px solid var(--line);padding:0 clamp(4px,1vw,10px);cursor:pointer">
+          <span style="font-family:'Space Mono',monospace;font-size:12.5px;color:var(--mut);width:34px;flex:none">05</span>
+          <h3 data-name="" style="margin:0;font-family:'Golos Text';font-weight:700;font-size:clamp(26px,5vw,66px);line-height:.92;letter-spacing:-.025em;flex:1;min-width:0">atmo</h3>
+          <span style="font-family:'Space Mono',monospace;font-size:12.5px;color:var(--mut);width:52px;text-align:right;flex:none">2023</span>
+        </div>
+      </div>
+
+      <div style="position:absolute;inset:0;z-index:2;pointer-events:none">
+        <div data-panel="" style="position:absolute;inset:0;background:var(--bg)"></div>
+
+        <button ref="{{ setClose }}" onClick="{{ unpin }}" aria-label="Закрыть" style="position:absolute;top:16px;right:0;z-index:9;pointer-events:none;opacity:0;background:var(--ink);color:var(--bg);border:0;width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer;font-family:'Archivo'">✕</button>
+
+        <div data-comp="" data-i="0" style="position:absolute;inset:0">
+          <div data-anim="" data-from="translateY(-12px)" style="position:absolute;left:0;top:5%;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.05em;color:var(--mut);z-index:2">(01) — FELLA COLLECTION — 2024</div>
+          <h3 data-anim="" data-from="translateY(22px)" style="position:absolute;left:0;top:11%;margin:0;font-family:'Golos Text';font-weight:700;font-size:clamp(46px,9vw,140px);line-height:.86;letter-spacing:-.035em;color:var(--accent);z-index:2">FELLA</h3>
+          <div data-anim="" data-from="translateY(16px)" style="position:absolute;left:0;top:46%;max-width:30ch;z-index:2"><p style="margin:0;font-size:clamp(15px,1.4vw,20px);line-height:1.45;color:var(--ink)">Спортивная коллекция, где движение — главный герой. Айдентика, съёмка и сайт с моушн-системой.</p><div style="margin-top:16px;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.03em;color:var(--ink)">Branding · Web · Motion</div></div>
+          <image-slot shape="rect" id="work0-a" src="uploads/2c2e85076fd7ee58e8f04780ac7653fb14fa838e.png" data-anim="" data-from="translateX(40px)" style="position:absolute;right:5%;bottom:9%;width:30%;aspect-ratio:3/4;height:auto;pointer-events:none;z-index:2" placeholder="Ключевой визуал"></image-slot>
+          <image-slot shape="rect" id="work0-b" src="uploads/2c2e85076fd7ee58e8f04780ac7653fb14fa838e.png" data-anim="" data-from="translateY(34px)" style="position:absolute;left:42%;bottom:9%;width:22%;aspect-ratio:4/3;height:auto;pointer-events:none;z-index:3" placeholder="Доп. кадр"></image-slot>
+        </div>
+
+        <div data-comp="" data-i="1" style="position:absolute;inset:0">
+          <div data-anim="" data-from="translateY(-12px)" style="position:absolute;left:0;top:5%;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.05em;color:var(--mut);z-index:2">(02) — ПРОСТРАНСТВО — 2024</div>
+          <h3 data-anim="" data-from="translateY(22px)" style="position:absolute;left:0;top:11%;margin:0;font-family:'Golos Text';font-weight:700;font-size:clamp(34px,6vw,104px);line-height:.86;letter-spacing:-.035em;color:var(--accent);max-width:60%;z-index:2">ПРОСТРАНСТВО</h3>
+          <div data-anim="" data-from="translateY(16px)" style="position:absolute;left:0;top:52%;max-width:30ch;z-index:2"><p style="margin:0;font-size:clamp(15px,1.4vw,20px);line-height:1.45;color:var(--ink)">Девелопмент премиум-жилья. «Дом как точка опоры» — платформа и фирменный стиль с тёплой архитектурной подачей.</p><div style="margin-top:16px;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.03em;color:var(--ink)">Branding · Web</div></div>
+          <image-slot shape="rect" id="work1-a" src="uploads/4696942406c8bc0d80ca2221133f0b02fd052c4b.png" data-anim="" data-from="translateX(40px)" style="position:absolute;right:5%;bottom:9%;width:30%;aspect-ratio:3/4;height:auto;pointer-events:none;z-index:2" placeholder="Ключевой визуал"></image-slot>
+          <image-slot shape="rect" id="work1-b" src="uploads/4696942406c8bc0d80ca2221133f0b02fd052c4b.png" data-anim="" data-from="translateY(34px)" style="position:absolute;left:42%;bottom:9%;width:22%;aspect-ratio:4/3;height:auto;pointer-events:none;z-index:3" placeholder="Доп. кадр"></image-slot>
+        </div>
+
+        <div data-comp="" data-i="2" style="position:absolute;inset:0">
+          <div data-anim="" data-from="translateY(-12px)" style="position:absolute;left:0;top:5%;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.05em;color:var(--mut);z-index:2">(03) — IRP — 2023</div>
+          <h3 data-anim="" data-from="translateY(22px)" style="position:absolute;left:0;top:11%;margin:0;font-family:'Golos Text';font-weight:700;font-size:clamp(46px,9vw,140px);line-height:.86;letter-spacing:-.035em;color:var(--accent);z-index:2">IRP</h3>
+          <div data-anim="" data-from="translateY(16px)" style="position:absolute;left:0;top:46%;max-width:30ch;z-index:2"><p style="margin:0;font-size:clamp(15px,1.4vw,20px);line-height:1.45;color:var(--ink)">Автомобильный перформанс-бренд: знак, моушн-система и промо для комьюнити энтузиастов.</p><div style="margin-top:16px;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.03em;color:var(--ink)">Branding · Motion</div></div>
+          <image-slot shape="rect" id="work2-a" src="uploads/d5effe0d66259adde59a396b55f594d1ac401fa7.png" data-anim="" data-from="translateX(40px)" style="position:absolute;right:5%;bottom:9%;width:30%;aspect-ratio:3/4;height:auto;pointer-events:none;z-index:2" placeholder="Ключевой визуал"></image-slot>
+          <image-slot shape="rect" id="work2-b" src="uploads/d5effe0d66259adde59a396b55f594d1ac401fa7.png" data-anim="" data-from="translateY(34px)" style="position:absolute;left:42%;bottom:9%;width:22%;aspect-ratio:4/3;height:auto;pointer-events:none;z-index:3" placeholder="Доп. кадр"></image-slot>
+        </div>
+
+        <div data-comp="" data-i="3" style="position:absolute;inset:0">
+          <div data-anim="" data-from="translateY(-12px)" style="position:absolute;left:0;top:5%;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.05em;color:var(--mut);z-index:2">(04) — GROWN ALCHEMIST — 2024</div>
+          <h3 data-anim="" data-from="translateY(22px)" style="position: absolute; left: 0; top: 11%; margin: 0; font-family: 'Golos Text'; font-weight: 600; font-size: clamp(38px,7vw,116px); line-height: .86; letter-spacing: -0.03em; color: var(--accent); max-width: 58%; z-index: 2">HYDRA-REPAIR</h3>
+          <div data-anim="" data-from="translateY(16px)" style="position:absolute;left:0;top:50%;max-width:30ch;z-index:2"><p style="margin:0;font-size:clamp(15px,1.4vw,20px);line-height:1.45;color:var(--ink)">Ночная восстанавливающая маска: арт-дирекшн, продуктовая съёмка и лендинг для запуска.</p><div style="margin-top:16px;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.03em;color:var(--ink)">Packaging · Web · Art Direction</div></div>
+          <image-slot shape="rect" id="work3-a" src="uploads/hydra-repair.png" data-anim="" data-from="translateX(40px)" style="position:absolute;right:5%;bottom:9%;width:30%;aspect-ratio:3/4;height:auto;pointer-events:none;z-index:2" placeholder="Ключевой визуал"></image-slot>
+          <image-slot shape="rect" id="work3-b" src="uploads/hydra-repair.png" data-anim="" data-from="translateY(34px)" style="position:absolute;left:42%;bottom:9%;width:22%;aspect-ratio:4/3;height:auto;pointer-events:none;z-index:3" placeholder="Доп. кадр"></image-slot>
+        </div>
+
+        <div data-comp="" data-i="4" style="position:absolute;inset:0">
+          <div data-anim="" data-from="translateY(-12px)" style="position:absolute;left:0;top:5%;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.05em;color:var(--mut);z-index:2">(05) — ATMO — 2023</div>
+          <h3 data-anim="" data-from="translateY(22px)" style="position:absolute;left:0;top:11%;margin:0;font-family:'Golos Text';font-weight:700;font-size:clamp(46px,9vw,140px);line-height:.86;letter-spacing:-.035em;color:var(--accent);z-index:2">atmo</h3>
+          <div data-anim="" data-from="translateY(16px)" style="position:absolute;left:0;top:46%;max-width:30ch;z-index:2"><p style="margin:0;font-size:clamp(15px,1.4vw,20px);line-height:1.45;color:var(--ink)">Мебельный бренд: тёплая, тактильная айдентика и магазин, где хочется остаться.</p><div style="margin-top:16px;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.03em;color:var(--ink)">Branding · Web</div></div>
+          <image-slot shape="rect" id="work4-a" src="uploads/106658792acec683bd43788aa3316b44dfdf75af.png" data-anim="" data-from="translateX(-40px)" style="position:absolute;right:5%;bottom:9%;width:30%;aspect-ratio:3/4;height:auto;pointer-events:none;z-index:2" placeholder="Ключевой визуал"></image-slot>
+          <image-slot shape="rect" id="work4-b" src="uploads/106658792acec683bd43788aa3316b44dfdf75af.png" data-anim="" data-from="translateY(34px)" style="position:absolute;left:42%;bottom:9%;width:22%;aspect-ratio:4/3;height:auto;pointer-events:none;z-index:3" placeholder="Доп. кадр"></image-slot>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;bgColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#FFFFFF&quot;,&quot;options&quot;:[&quot;#FFDAB9&quot;,&quot;#FFFFFF&quot;,&quot;#EDE4D6&quot;,&quot;#12100E&quot;,&quot;#CDBBA6&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Палитра&quot;},&quot;textColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#000000&quot;,&quot;options&quot;:[&quot;#241E19&quot;,&quot;#000000&quot;,&quot;#12100E&quot;,&quot;#FBF1E6&quot;,&quot;#5A4A3A&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Палитра&quot;},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#C6432B&quot;,&quot;options&quot;:[&quot;#120A8F&quot;,&quot;#241E19&quot;,&quot;#C6432B&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Палитра&quot;},&quot;highlightSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0,&quot;min&quot;:0,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Скорость анимаций&quot;},&quot;underlineSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.36,&quot;min&quot;:0,&quot;max&quot;:1.2,&quot;step&quot;:0.02,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Скорость анимаций&quot;},&quot;revealSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.25,&quot;min&quot;:0.05,&quot;max&quot;:1.5,&quot;step&quot;:0.02,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Скорость анимаций&quot;},&quot;marqueeSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.6,&quot;min&quot;:0,&quot;max&quot;:3,&quot;step&quot;:0.1,&quot;unit&quot;:&quot;px/frame&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Скорость анимаций&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      setRoot: (el) => { this.root = el; },
+      setClose: (el) => { this.closeBtn = el; },
+      enter: (e) => this.enter(e),
+      leaveAll: () => this.leaveAll(),
+      pinClick: (e) => this.pinClick(e),
+      unpin: () => this.unpin(),
+      scrollWorks: (e) => { if (e) e.preventDefault(); this.scrollTo('#works'); },
+      heroEnter: (e) => this.heroEnter(e),
+      heroLeave: () => this.heroLeave(),
+      heroPause: () => { this.heroPaused = true; },
+      heroClick: (e) => this.heroClick(e),
+      sylEnter: (e) => this.sylEnter(e),
+      sylLeave: () => this.sylLeave(),
+    };
+  }
+
+  componentDidMount() {
+    const root = this.root;
+    if (!root) return;
+    this.coarse = window.matchMedia('(hover: none)').matches;
+    this.pinned = null;
+    this.active = null;
+    this.rows = [...root.querySelectorAll('[data-workrow]')];
+    this.comps = [...root.querySelectorAll('[data-comp]')];
+    this.panel = root.querySelector('[data-panel]');
+    const p = this.props || {};
+    if (p.accentColor) root.style.setProperty('--accent', p.accentColor);
+    if (p.bgColor) root.style.setProperty('--bg', p.bgColor);
+    if (p.textColor) root.style.setProperty('--ink', p.textColor);
+    // Animation-speed tweaks → CSS duration variables (seconds).
+    const setDur = (v, name) => { if (v != null) root.style.setProperty(name, v + 's'); };
+    setDur(p.highlightSpeed, '--dur-hl');
+    setDur(p.underlineSpeed, '--dur-underline');
+    setDur(p.revealSpeed, '--dur-reveal');
+    setDur(p.revealSpeed, '--dur-panel');
+    this.marqueeSpeed = (p.marqueeSpeed != null) ? p.marqueeSpeed : 0.6;
+    root.setAttribute('data-motion', (this.props && this.props.caseMotion) || 'sharp');
+    // Native pointer listeners on top of the React handlers, for resilience.
+    this.index = root.querySelector('[data-workindex]');
+    this.rows.forEach((r) => {
+      r.addEventListener('pointerenter', () => {
+        /* hover no longer opens the takeover — click only */
+      });
+    });
+    if (this.index) this.index.addEventListener('pointerleave', () => {
+      if (!this.coarse && this.pinned == null) this.setActive(null);
+    });
+    this.heroTrack = root.querySelector('[data-herotrack]');
+    this.heroCards = [...root.querySelectorAll('[data-herocard]')];
+    this.heroCards.forEach((card) => {
+      card.addEventListener('pointerenter', () => { if (!this.coarse) this.heroActivate(+card.getAttribute('data-i')); });
+    });
+    this.initHeroScroll();
+    // Hero word syllable-hover reveal.
+    this.syls = [...root.querySelectorAll('[data-syl]')];
+    this.sylGroups = [...root.querySelectorAll('[data-sylgroup]')];
+    this.syls.forEach((s) => s.addEventListener('pointerenter', () => { if (!this.coarse) this.setSyl(+s.getAttribute('data-i')); }));
+    const word = root.querySelector('[data-word]');
+    if (word) word.addEventListener('pointerleave', () => { if (!this.coarse) this.setSyl(null); });
+    // Split the hero lead text into per-letter spans so each highlights on hover.
+    root.querySelectorAll('[data-hlead]').forEach((lead) => {
+      const text = lead.textContent;
+      lead.textContent = '';
+      for (const ch of text) {
+        if (ch === ' ') { lead.appendChild(document.createTextNode(' ')); continue; }
+        // Punctuation stays as plain text — no hover highlight on . , etc.
+        if ('.,;:!?—-«»"()'.includes(ch)) { lead.appendChild(document.createTextNode(ch)); continue; }
+        const s = document.createElement('span');
+        s.setAttribute('data-hl', '');
+        s.textContent = ch;
+        lead.appendChild(s);
+      }
+    });
+    this.initReveal(root);
+    this.initMagnetic(root);
+    this.initLenis();
+    this._onKey = (e) => { if (e.key === 'Escape') this.unpin(); };
+    window.addEventListener('keydown', this._onKey);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('keydown', this._onKey);
+    if (this._raf) cancelAnimationFrame(this._raf);
+    if (this._heroRaf) cancelAnimationFrame(this._heroRaf);
+    if (this.lenis && this.lenis.destroy) this.lenis.destroy();
+  }
+
+  heroEnter(e) {
+    if (this.coarse) return;
+    this.heroActivate(+e.currentTarget.getAttribute('data-i'));
+  }
+
+  // Hover state is CSS-driven (attributes only) — inline-style transitions get
+  // stuck in this runtime, CSS-keyed ones don't.
+  heroActivate(i) {
+    this.heroPaused = true;
+    (this.heroCards || []).forEach((card, idx) => {
+      if (idx === i) card.setAttribute('data-on', '');
+      else card.removeAttribute('data-on');
+    });
+  }
+
+  heroLeave() {
+    if (this.coarse) return;
+    this.heroPaused = false;
+    (this.heroCards || []).forEach((card) => card.removeAttribute('data-on'));
+  }
+
+  sylEnter(e) { if (this.coarse) return; this.setSyl(+e.currentTarget.getAttribute('data-i')); }
+  sylLeave() { if (this.coarse) return; this.setSyl(null); }
+
+  setSyl(i) {
+    const root = this.root;
+    if (i == null) root.removeAttribute('data-sylon');
+    else root.setAttribute('data-sylon', '');
+    (this.syls || []).forEach((s, idx) => { if (idx === i) s.setAttribute('data-cur', ''); else s.removeAttribute('data-cur'); });
+    (this.sylGroups || []).forEach((g, idx) => { if (idx === i) g.setAttribute('data-on', ''); else g.removeAttribute('data-on'); });
+  }
+
+  heroClick(e) {
+    const i = +e.currentTarget.getAttribute('data-i');
+    this.scrollTo('#works');
+    if (this.coarse) return;
+    this.pinned = i;
+    this.setActive(i);
+    this.toggleClose(true);
+  }
+
+  initHeroScroll() {
+    const t = this.heroTrack;
+    if (!t) return;
+    // News-ticker marquee: duplicate the card set enough times to over-fill the
+    // viewport, then translate the track continuously and wrap by one set width.
+    // Clones are aria-hidden mirrors (unique slot IDs, copied src) so the strip
+    // stays seamless while the originals remain the real drop targets.
+    const originals = [...t.children];
+    const setWidth = () => originals.reduce((s, c) => s + c.getBoundingClientRect().width, 0)
+      + (parseFloat(getComputedStyle(t).columnGap || '0') || 0) * originals.length;
+    const mask = t.parentElement;
+    let copies = 0;
+    const need = () => (mask ? mask.getBoundingClientRect().width : window.innerWidth) + 400;
+    // Clone whole sets until originals+clones comfortably exceed the viewport.
+    while (setWidth() * (copies + 1) < need() + setWidth() && copies < 4) {
+      originals.forEach((card) => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.removeAttribute('data-i');
+        clone.querySelectorAll('image-slot').forEach((s) => {
+          const id = s.getAttribute('id');
+          if (id) s.setAttribute('id', id + '-m' + copies);
+        });
+        t.appendChild(clone);
+      });
+      copies++;
+    }
+    this._setW = setWidth();
+    if (this.coarse || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this.heroPaused = false;
+    let x = 0;
+    const step = () => {
+      if (!this.heroPaused) {
+        x -= (this.marqueeSpeed || 0.6);
+        if (-x >= this._setW) x += this._setW;
+        t.style.transform = 'translateX(' + x + 'px)';
+      }
+      this._heroRaf = requestAnimationFrame(step);
+    };
+    this._heroRaf = requestAnimationFrame(step);
+  }
+
+  enter(e) {
+    /* takeover opens on click only — hover just underlines (CSS) */
+  }
+
+  leaveAll() {
+    if (this.coarse || this.pinned != null) return;
+    this.setActive(null);
+  }
+
+  pinClick(e) {
+    if (this.coarse) return;
+    const i = +e.currentTarget.getAttribute('data-i');
+    if (this.pinned === i) { this.unpin(); return; }
+    this.pinned = i;
+    this.setActive(i);
+    this.toggleClose(true);
+  }
+
+  unpin() {
+    this.pinned = null;
+    this.setActive(null);
+    this.toggleClose(false);
+  }
+
+  toggleClose(v) {
+    if (!this.closeBtn) return;
+    this.closeBtn.style.opacity = v ? '1' : '0';
+    this.closeBtn.style.pointerEvents = v ? 'auto' : 'none';
+  }
+
+  setActive(i) {
+    this.active = i;
+    // Reveal is driven entirely by CSS keyed on the [data-on] attribute, so a
+    // stray DC re-render can never revert it (unlike JS-set inline styles).
+    if (this.panel) { if (i == null) this.panel.removeAttribute('data-on'); else this.panel.setAttribute('data-on', ''); }
+    this.comps.forEach((c, idx) => {
+      if (idx === i) c.setAttribute('data-on', '');
+      else c.removeAttribute('data-on');
+    });
+  }
+
+  scrollTo(sel) {
+    const t = this.root && this.root.querySelector(sel);
+    if (!t) return;
+    if (this.lenis) { this.lenis.scrollTo(t, { offset: -10 }); }
+    else { window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - 10, behavior: 'smooth' }); }
+  }
+
+  initReveal(root) {
+    const els = [...root.querySelectorAll('[data-reveal]')];
+    if (!('IntersectionObserver' in window)) { els.forEach((el) => el.setAttribute('data-shown', '')); return; }
+    const io = new IntersectionObserver((ents) => {
+      ents.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.setAttribute('data-shown', '');
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.15 });
+    els.forEach((el) => io.observe(el));
+  }
+
+  initMagnetic(root) {
+    if (this.coarse) return;
+    [...root.querySelectorAll('[data-magnetic]')].forEach((el) => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = e.clientX - (r.left + r.width / 2);
+        const y = e.clientY - (r.top + r.height / 2);
+        el.style.transform = 'translate(' + (x * 0.28) + 'px,' + (y * 0.36) + 'px)';
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = 'translate(0,0)'; });
+    });
+  }
+
+  initLenis() {
+    try {
+      if (window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        this.lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
+        const raf = (t) => { this.lenis.raf(t); this._raf = requestAnimationFrame(raf); };
+        this._raf = requestAnimationFrame(raf);
+      }
+    } catch (err) { /* smooth scroll optional */ }
+  }
+}
+</script>
+</body>
+</html>
